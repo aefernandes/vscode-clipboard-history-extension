@@ -62,10 +62,14 @@ export function activate(context: ExtensionContext) {
         if (activeEditor = window.activeTextEditor) {    // Don't run if no active text editor instance available
             let text = item.description;
             activeEditor.edit(function (textInserter) {
-                textInserter.delete(activeEditor.selection);    // Delete anything currently selected
+                activeEditor.selections.forEach(selection => {
+                    textInserter.delete(selection);    // Delete anything currently selected
+                });
             }).then(function () {
                 activeEditor.edit(function (textInserter) {
-                    textInserter.insert(activeEditor.selection.start, text)     // Insert text from list
+                    activeEditor.selections.forEach(selection => {
+                        textInserter.insert(selection.start, text);     // Insert text at each cursor
+                    });
                 })
             })  
         }         
